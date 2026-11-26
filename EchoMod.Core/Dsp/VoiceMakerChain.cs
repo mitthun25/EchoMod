@@ -149,5 +149,7 @@ public sealed class VoiceMakerChain : ISampleProvider
         MasterGain = 1.0f;
     }
 
-    public int Read(float[] buffer, int offset, int count) => _head.Read(buffer, offset, count);
+    public int Read(float[] buffer, int offset, int count) => Read(buffer.AsSpan(offset, count));
+
+    public int Read(Span<float> buffer) => _head.Read(buffer);
 }
