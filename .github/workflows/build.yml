@@ -1,0 +1,32 @@
+name: Build EchoMod Release
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup .NET SDK
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: |
+          10.0.x
+          9.0.x
+        dotnet-quality: 'preview'
+
+    - name: Build Standalone Executable
+      shell: pwsh
+      run: |
+        .\installer\build.ps1
+
+    - name: Upload EchoMod Release Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: EchoMod-Windows-Executable
+        path: artifacts/*.zip

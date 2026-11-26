@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="EchoMod.Core/EchoMod.Core.csproj" />
+  <Project Path="EchoMod.App/EchoMod.App.csproj" />
+</Solution>
