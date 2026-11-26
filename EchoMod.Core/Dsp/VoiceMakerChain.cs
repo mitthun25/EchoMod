@@ -14,10 +14,10 @@ public sealed class VoiceMakerChain : ISampleProvider
     private readonly RingModulator _ringMod;
     private readonly Distortion _distortion;
     private readonly Tremolo _tremolo;
-    private readonly Chorus _chorus;
+    private readonly ModulatedDelay _modDelay;
     private readonly Echo _echo;
     private readonly Reverb _reverb;
-    private readonly Filter _filter;
+    private readonly ToneFilter _filter;
     private readonly ClarityEnhancer _clarity;
     private readonly Gain _gain;
 
@@ -30,10 +30,10 @@ public sealed class VoiceMakerChain : ISampleProvider
         _ringMod = new RingModulator(_pitch);
         _distortion = new Distortion(_ringMod);
         _tremolo = new Tremolo(_distortion);
-        _chorus = new Chorus(_tremolo);
-        _echo = new Echo(_chorus);
+        _modDelay = new ModulatedDelay(_tremolo);
+        _echo = new Echo(_modDelay);
         _reverb = new Reverb(_echo);
-        _filter = new Filter(_reverb);
+        _filter = new ToneFilter(_reverb);
         _clarity = new ClarityEnhancer(_filter);
         _gain = new Gain(_clarity);
         _head = _gain;
@@ -108,14 +108,14 @@ public sealed class VoiceMakerChain : ISampleProvider
 
     public float HighPassCutoffHz
     {
-        get => _filter.HighPassCutoffHz;
-        set => _filter.HighPassCutoffHz = value;
+        get => _filter.HighPassHz;
+        set => _filter.HighPassHz = value;
     }
 
     public float LowPassCutoffHz
     {
-        get => _filter.LowPassCutoffHz;
-        set => _filter.LowPassCutoffHz = value;
+        get => _filter.LowPassHz;
+        set => _filter.LowPassHz = value;
     }
 
     public bool ClarityEnabled

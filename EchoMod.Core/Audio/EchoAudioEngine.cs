@@ -17,6 +17,7 @@ public sealed class EchoAudioEngine : IDisposable
 
     private BufferedWaveProvider? _captureBuffer;
     private VoiceMakerChain? _dspChain;
+    private MonitorTap? _tap;
     private VolumeSampleProvider? _monitorVolume;
 
     private bool _voiceChangerEnabled = true;
@@ -38,6 +39,7 @@ public sealed class EchoAudioEngine : IDisposable
         set
         {
             _hearMyselfEnabled = value;
+            if (_tap != null) _tap.Enabled = value;
             if (_monitorVolume != null)
                 _monitorVolume.Volume = _hearMyselfEnabled ? _monitorGain : 0f;
         }
@@ -61,7 +63,6 @@ public sealed class EchoAudioEngine : IDisposable
     }
 
     public float InputLevel { get; private set; }
-    public float OutputLevel { get; private set; }
 
     public VoiceMakerChain? DspChain => _dspChain;
 
@@ -87,6 +88,7 @@ public sealed class EchoAudioEngine : IDisposable
 
             _dspChain = new VoiceMakerChain(chain);
             var stereoOut = new MonoToStereoSampleProvider(_dspChain);
+            _tap = new MonitorTap(stereoOut) { Enabled = _hearMyselfEnabled };
 
             // Audio splitter for CABLE and Monitor
             _capture.DataAvailable += (s, a) =>
@@ -123,14 +125,15 @@ public sealed class EchoAudioEngine : IDisposable
             if (cableInputDevice != null)
             {
                 _cableOutput = new WasapiOut(cableInputDevice, AudioClientShareMode.Shared, useEventSync: true, latency: BufferMs);
-                _cableOutput.Init(stereoOut);
+                _cableOutput.Init(_tap);
                 _cableOutput.Play();
             }
 
             // 2. Output to Headphones (Hear Myself)
             if (headphonesDevice != null)
             {
-                _monitorVolume = new VolumeSampleProvider(stereoOut)
+                ISampleProvider monitorSource = cableInputDevice != null ? _tap.Copy : _tap;
+                _monitorVolume = new VolumeSampleProvider(monitorSource)
                 {
                     Volume = _hearMyselfEnabled ? _monitorGain : 0f
                 };
@@ -164,7 +167,31 @@ public sealed class EchoAudioEngine : IDisposable
         _monitorOutput = null;
         _captureBuffer = null;
         _dspChain = null;
+        _tap = null;
     }
 
     public void Dispose() => Stop();
+
+    private sealed class MonitorTap(ISampleProvider source) : ISampleProvider
+    {
+        private readonly BufferedWaveProvider _copyBuffer = new(source.WaveFormat, TimeSpan.FromMilliseconds(300)) { DiscardOnBufferOverflow = true };
+        private byte[] _bytes = new byte[8192];
+
+        public bool Enabled { get; set; }
+        public ISampleProvider Copy => _copyBuffer.ToSampleProvider();
+        public WaveFormat WaveFormat => source.WaveFormat;
+
+        public int Read(float[] buffer, int offset, int count) => Read(buffer.AsSpan(offset, count));
+
+        public int Read(Span<float> buffer)
+        {
+            var n = source.Read(buffer);
+            if (!Enabled || n == 0) return n;
+            var byteCount = n * 4;
+            if (_bytes.Length < byteCount) _bytes = new byte[byteCount * 2];
+            System.Runtime.InteropServices.MemoryMarshal.AsBytes(buffer[..n]).CopyTo(_bytes);
+            _copyBuffer.AddSamples(_bytes, 0, byteCount);
+            return n;
+        }
+    }
 }
