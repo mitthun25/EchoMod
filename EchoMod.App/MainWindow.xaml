@@ -28,8 +28,8 @@
 
                 <!-- Brand Header -->
                 <StackPanel Grid.Row="0" Margin="4,0,0,24">
-                    <TextBlock Text="ECHOMOD" FontSize="20" FontWeight="Black" Foreground="{StaticResource AccentVioletBrush}" LetterSpacing="2" />
-                    <TextBlock Text="PRO VOICE SUITE" FontSize="10" FontWeight="Bold" Foreground="{StaticResource AccentCyanBrush}" Margin="0,2,0,0" LetterSpacing="1" />
+                    <TextBlock Text="ECHOMOD" FontSize="20" FontWeight="Black" Foreground="{StaticResource AccentVioletBrush}" />
+                    <TextBlock Text="PRO VOICE SUITE" FontSize="10" FontWeight="Bold" Foreground="{StaticResource AccentCyanBrush}" Margin="0,2,0,0" />
                 </StackPanel>
 
                 <!-- Navigation Tabs -->
