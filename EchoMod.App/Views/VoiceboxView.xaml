@@ -27,11 +27,11 @@
 
         <!-- Category Filter Tabs -->
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,16,0,16">
-            <RadioButton Content="All" IsChecked="True" Style="{StaticResource {x:Type ToggleButton}}" Margin="0,0,8,0" Click="Category_Click" Tag="All" />
-            <RadioButton Content="Voicemod Classics" Style="{StaticResource {x:Type ToggleButton}}" Margin="0,0,8,0" Click="Category_Click" Tag="Classics" />
-            <RadioButton Content="Anime" Style="{StaticResource {x:Type ToggleButton}}" Margin="0,0,8,0" Click="Category_Click" Tag="Anime" />
-            <RadioButton Content="Accents" Style="{StaticResource {x:Type ToggleButton}}" Margin="0,0,8,0" Click="Category_Click" Tag="Accents" />
-            <RadioButton Content="Robotic" Style="{StaticResource {x:Type ToggleButton}}" Margin="0,0,8,0" Click="Category_Click" Tag="Robotic" />
+            <RadioButton Content="All" IsChecked="True" Style="{StaticResource CategoryTab}" Margin="0,0,8,0" Click="Category_Click" Tag="All" />
+            <RadioButton Content="Voicemod Classics" Style="{StaticResource CategoryTab}" Margin="0,0,8,0" Click="Category_Click" Tag="Classics" />
+            <RadioButton Content="Anime" Style="{StaticResource CategoryTab}" Margin="0,0,8,0" Click="Category_Click" Tag="Anime" />
+            <RadioButton Content="Accents" Style="{StaticResource CategoryTab}" Margin="0,0,8,0" Click="Category_Click" Tag="Accents" />
+            <RadioButton Content="Robotic" Style="{StaticResource CategoryTab}" Margin="0,0,8,0" Click="Category_Click" Tag="Robotic" />
         </StackPanel>
 
         <!-- Voice Presets Grid -->

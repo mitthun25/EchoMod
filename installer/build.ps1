@@ -10,7 +10,7 @@ if (Test-Path $artifacts) { Remove-Item $artifacts -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $artifacts
 
 Write-Host "Publishing EchoMod.App win-x64 self-contained..."
-dotnet publish (Join-Path $root "EchoMod.App") -c Release -r win-x64 --self-contained -o $publish -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -nologo -v q
+dotnet publish (Join-Path $root "EchoMod.App") -c Release -r win-x64 --self-contained -o $publish -nologo
 if ($LASTEXITCODE -ne 0) { throw "Build failed" }
 
 Get-ChildItem $publish -Filter *.pdb | Remove-Item
