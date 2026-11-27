@@ -20,8 +20,14 @@
                         <TextBlock Text="INPUT DEVICE (MICROPHONE)" FontWeight="Bold" Foreground="{StaticResource AccentCyanBrush}" FontSize="13" />
                         <TextBlock Style="{StaticResource Caption}" Text="Select the physical microphone you speak into (e.g. OnePlus Nord Buds 4 Pro)." Margin="0,2,0,10" />
                         
-                        <ComboBox x:Name="CmbMicrophone" Height="38" Background="#24293B" Foreground="{StaticResource TextBrush}"
-                                  SelectionChanged="CmbMicrophone_SelectionChanged" />
+                        <ComboBox x:Name="CmbMicrophone" Height="40" Margin="0,0,0,4"
+                                  SelectionChanged="CmbMicrophone_SelectionChanged">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding DisplayName}" Foreground="#FFFFFF" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
 
                         <!-- Live VU Volume Meter -->
                         <Grid Margin="0,12,0,0">
@@ -41,8 +47,14 @@
                         <TextBlock Text="OUTPUT DEVICE (HEADPHONES / SPEAKERS)" FontWeight="Bold" Foreground="{StaticResource AccentVioletBrush}" FontSize="13" />
                         <TextBlock Style="{StaticResource Caption}" Text="Select where you want to hear transformed audio and 'Hear Myself'." Margin="0,2,0,10" />
 
-                        <ComboBox x:Name="CmbHeadphones" Height="38" Background="#24293B" Foreground="{StaticResource TextBrush}"
-                                  SelectionChanged="CmbHeadphones_SelectionChanged" />
+                        <ComboBox x:Name="CmbHeadphones" Height="40" Margin="0,0,0,4"
+                                  SelectionChanged="CmbHeadphones_SelectionChanged">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding DisplayName}" Foreground="#FFFFFF" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
                     </StackPanel>
                 </Border>
 

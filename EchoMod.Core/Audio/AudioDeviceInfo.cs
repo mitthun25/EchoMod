@@ -7,5 +7,7 @@ public class AudioDeviceInfo
     public bool IsDefault { get; set; }
     public bool IsVbCable { get; set; }
 
-    public override string ToString() => Name + (IsDefault ? " (Default)" : "");
+    public string DisplayName => Name + (IsDefault ? " (Default)" : "");
+
+    public override string ToString() => DisplayName;
 }
