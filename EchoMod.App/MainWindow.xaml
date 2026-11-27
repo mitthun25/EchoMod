@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="EchoMod - Realtime Voice Changer &amp; Soundboard"
+        Icon="Assets/echomod.ico"
         Height="780" Width="1160"
         MinHeight="650" MinWidth="950"
         WindowStartupLocation="CenterScreen"
@@ -27,9 +28,12 @@
                 </Grid.RowDefinitions>
 
                 <!-- Brand Header -->
-                <StackPanel Grid.Row="0" Margin="4,0,0,24">
-                    <TextBlock Text="ECHOMOD" FontSize="20" FontWeight="Black" Foreground="{StaticResource AccentVioletBrush}" />
-                    <TextBlock Text="PRO VOICE SUITE" FontSize="10" FontWeight="Bold" Foreground="{StaticResource AccentCyanBrush}" Margin="0,2,0,0" />
+                <StackPanel Grid.Row="0" Margin="4,0,0,24" Orientation="Horizontal">
+                    <Image Source="Assets/echomod.png" Width="36" Height="36" Margin="0,0,10,0" VerticalAlignment="Center" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="ECHOMOD" FontSize="18" FontWeight="Black" Foreground="{StaticResource AccentVioletBrush}" />
+                        <TextBlock Text="PRO VOICE SUITE" FontSize="9" FontWeight="Bold" Foreground="{StaticResource AccentCyanBrush}" Margin="0,1,0,0" />
+                    </StackPanel>
                 </StackPanel>
 
                 <!-- Navigation Tabs -->

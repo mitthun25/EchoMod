@@ -12,9 +12,15 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>EchoMod</AssemblyName>
     <RootNamespace>EchoMod</RootNamespace>
+    <ApplicationIcon>Assets\echomod.ico</ApplicationIcon>
     <Version>1.0.0</Version>
     <Product>EchoMod</Product>
     <Description>Real-time Voice Changer, Voice Maker and Soundboard for Windows</Description>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\echomod.ico" />
+    <Resource Include="Assets\echomod.png" />
+  </ItemGroup>
 
 </Project>

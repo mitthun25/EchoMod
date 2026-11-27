@@ -1,4 +1,4 @@
-﻿using NAudio.Dsp;
+using NAudio.Dsp;
 using NAudio.Wave;
 
 namespace EchoMod.Core.Dsp;
