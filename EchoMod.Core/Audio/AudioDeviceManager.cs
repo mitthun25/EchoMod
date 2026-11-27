@@ -18,13 +18,13 @@ public static class AudioDeviceManager
         {
             try
             {
-                bool isDef = defaultMic != null && dev.Id == defaultMic.Id;
+                bool isDef = defaultMic != null && dev.ID == defaultMic.ID;
                 bool isCable = dev.FriendlyName.Contains("CABLE", StringComparison.OrdinalIgnoreCase) ||
                                dev.FriendlyName.Contains("VB-Audio", StringComparison.OrdinalIgnoreCase);
 
                 list.Add(new AudioDeviceInfo
                 {
-                    Id = dev.Id,
+                    Id = dev.ID,
                     Name = dev.FriendlyName,
                     IsDefault = isDef,
                     IsVbCable = isCable
@@ -50,13 +50,13 @@ public static class AudioDeviceManager
         {
             try
             {
-                bool isDef = defaultRender != null && dev.Id == defaultRender.Id;
+                bool isDef = defaultRender != null && dev.ID == defaultRender.ID;
                 bool isCable = dev.FriendlyName.Contains("CABLE", StringComparison.OrdinalIgnoreCase) ||
                                dev.FriendlyName.Contains("VB-Audio", StringComparison.OrdinalIgnoreCase);
 
                 list.Add(new AudioDeviceInfo
                 {
-                    Id = dev.Id,
+                    Id = dev.ID,
                     Name = dev.FriendlyName,
                     IsDefault = isDef,
                     IsVbCable = isCable
@@ -76,7 +76,7 @@ public static class AudioDeviceManager
         using var enumerator = new MMDeviceEnumerator();
         foreach (var dev in enumerator.EnumerateAudioEndPoints(flow, DeviceState.Active))
         {
-            if (dev.Id == id) return dev;
+            if (dev.ID == id) return dev;
             dev.Dispose();
         }
         return null;

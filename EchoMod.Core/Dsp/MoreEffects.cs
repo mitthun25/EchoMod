@@ -315,6 +315,7 @@ public sealed class ClarityEnhancer : ISampleProvider
         _presenceFilter = BiQuadFilter.PeakingEQ(sr, 3500f, 1.0f, 2.5f);
     }
 
+    public bool Enabled { get; set; } = true;
     public WaveFormat WaveFormat => _source.WaveFormat;
 
     public int Read(float[] buffer, int offset, int count) => Read(buffer.AsSpan(offset, count));
@@ -322,6 +323,7 @@ public sealed class ClarityEnhancer : ISampleProvider
     public int Read(Span<float> buffer)
     {
         var n = _source.Read(buffer);
+        if (!Enabled) return n;
         for (var i = 0; i < n; i++)
         {
             var s = _presenceFilter.Transform(_rumbleFilter.Transform(buffer[i]));

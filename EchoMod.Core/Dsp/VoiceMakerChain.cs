@@ -84,8 +84,8 @@ public sealed class VoiceMakerChain : ISampleProvider
 
     public float ReverbRoomSize
     {
-        get => _reverb.RoomSize;
-        set => _reverb.RoomSize = Math.Clamp(value, 0f, 1f);
+        get => _reverb.Size;
+        set => _reverb.Size = Math.Clamp(value, 0f, 1f);
     }
 
     public float ReverbMix
@@ -126,8 +126,8 @@ public sealed class VoiceMakerChain : ISampleProvider
 
     public float MasterGain
     {
-        get => _gain.Volume;
-        set => _gain.Volume = Math.Clamp(value, 0f, 3.0f);
+        get => _gain.Amount;
+        set => _gain.Amount = Math.Clamp(value, 0f, 3.0f);
     }
 
     public void ResetToClean()

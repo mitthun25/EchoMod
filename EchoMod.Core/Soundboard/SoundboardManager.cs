@@ -9,9 +9,6 @@ namespace EchoMod.Core.Soundboard;
 public sealed class SoundboardManager : IDisposable
 {
     private readonly List<SoundboardItem> _items = new();
-    private WasapiOut? _cableOut;
-    private WasapiOut? _monitorOut;
-    private MixingSampleProvider? _mixer;
 
     public IReadOnlyList<SoundboardItem> Items => _items;
 
@@ -44,7 +41,5 @@ public sealed class SoundboardManager : IDisposable
 
     public void Dispose()
     {
-        _cableOut?.Dispose();
-        _monitorOut?.Dispose();
     }
 }
